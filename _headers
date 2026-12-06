@@ -1,0 +1,14 @@
+/*.glb
+  Cache-Control: public, max-age=2592000, immutable
+
+/Video/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/photos/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/*.jpg
+  Cache-Control: public, max-age=2592000
+
+/*.html
+  Cache-Control: public, max-age=300

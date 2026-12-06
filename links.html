@@ -3,44 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的作品 · 我的小屋</title>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <title>3D 模型作品 · 我的小屋</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       min-height: 100vh;
-      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
       background:
         repeating-linear-gradient(94deg, transparent, transparent 18px, rgba(139,105,50,.04) 18px, rgba(139,105,50,.04) 19px),
         linear-gradient(155deg, #FAF0E0 0%, #EDDFBF 45%, #DCC9A4 100%);
-      padding: 48px 20px 64px;
+      padding: 40px 16px 64px;
     }
 
-    .page { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+    .page { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
 
     @keyframes fadeUp {
-      from { opacity:0; transform:translateY(20px) scale(.97); }
+      from { opacity:0; transform:translateY(16px) scale(.98); }
       to   { opacity:1; transform:none; }
     }
 
     .header-card {
-      text-align: center; padding: 44px 48px;
+      text-align: center; padding: 38px 36px;
       background: rgba(255,251,242,.95);
-      border-radius: 24px; border: 1px solid rgba(200,165,110,.35);
+      border-radius: 22px; border: 1px solid rgba(200,165,110,.35);
       box-shadow: 0 2px 0 rgba(255,255,255,.8) inset, 0 10px 40px rgba(100,70,30,.15);
-      animation: fadeUp .6s cubic-bezier(.34,1.4,.64,1) both;
+      animation: fadeUp .5s cubic-bezier(.34,1.4,.64,1) both;
     }
 
-    .header-icon { font-size: 56px; margin-bottom: 14px; display: block; }
-    h1 { color: #3E2208; font-size: 26px; font-weight: 600; letter-spacing: 2px; margin-bottom: 6px; }
+    .header-icon { font-size: 48px; margin-bottom: 10px; display: block; }
+    h1 { color: #3E2208; font-size: 25px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 6px; }
 
     .divider {
-      width: 48px; height: 2px; margin: 14px auto 16px;
+      width: 48px; height: 2px; margin: 12px auto 14px;
       background: linear-gradient(90deg, transparent, #C8944A, transparent);
     }
 
-    .header-desc { color: rgba(122,85,32,.7); font-size: 14px; line-height: 1.8; margin-bottom: 28px; }
+    .header-desc { color: rgba(122,85,32,.78); font-size: 14px; line-height: 1.8; margin-bottom: 24px; }
 
     .back {
       display: inline-flex; align-items: center; gap: 6px;
@@ -54,14 +53,14 @@
 
     .works-card {
       background: rgba(255,251,242,.95);
-      border-radius: 24px; padding: 36px 40px 44px;
+      border-radius: 22px; padding: 32px 32px 40px;
       border: 1px solid rgba(200,165,110,.35);
       box-shadow: 0 2px 0 rgba(255,255,255,.8) inset, 0 10px 40px rgba(100,70,30,.12);
-      animation: fadeUp .6s cubic-bezier(.34,1.4,.64,1) .1s both;
+      animation: fadeUp .5s cubic-bezier(.34,1.4,.64,1) .08s both;
     }
 
-    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
-    .section-title { color: #3E2208; font-size: 17px; font-weight: 600; letter-spacing: 1.5px; }
+    .section-header { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .section-title { color: #3E2208; font-size: 17px; font-weight: 700; letter-spacing: 1px; }
     .section-badge {
       font-size: 11px; background: linear-gradient(135deg, #9E5C2C, #C8844A);
       color: #fff; padding: 3px 10px; border-radius: 20px; letter-spacing: .5px;
@@ -69,58 +68,65 @@
 
     .models-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
     .model-card {
-      background: rgba(250,244,230,.8);
-      border: 1px solid rgba(200,165,110,.28);
+      background: rgba(250,244,230,.85);
+      border: 1px solid rgba(200,165,110,.32);
       border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column;
       transition: transform .25s ease, box-shadow .25s ease;
     }
-    .model-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(100,70,30,.18); }
+    .model-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(100,70,30,.16); }
 
     .model-placeholder {
-      width: 100%; height: 230px;
+      width: 100%; height: 240px;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 10px;
-      cursor: pointer; background: rgba(200,148,74,.06);
+      cursor: pointer; background: radial-gradient(circle at center, rgba(200,148,74,.12), rgba(200,148,74,.04));
       transition: background .2s ease; user-select: none;
     }
-    .model-placeholder:hover { background: rgba(200,148,74,.14); }
-    .placeholder-icon { font-size: 40px; opacity: .55; }
-    .placeholder-text { color: rgba(122,85,32,.5); font-size: 12px; letter-spacing: .5px; }
-    .placeholder-hint { color: rgba(200,148,74,.7); font-size: 11px; }
+    .model-placeholder:hover { background: radial-gradient(circle at center, rgba(200,148,74,.2), rgba(200,148,74,.07)); }
+    .placeholder-icon { font-size: 42px; opacity: .75; }
+    .placeholder-text { color: #5a3818; font-size: 13px; font-weight: 600; letter-spacing: .5px; }
+    .placeholder-hint {
+      color: #fff; background: linear-gradient(135deg, #9E5C2C, #C8844A);
+      font-size: 11px; padding: 5px 14px; border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(158,92,44,.25);
+    }
 
     model-viewer {
-      width: 100%; height: 230px;
-      background: transparent;
+      width: 100%; height: 240px;
+      background: radial-gradient(circle at center, rgba(255,251,242,.9), rgba(235,222,196,.65));
       --progress-bar-color: #C8844A;
     }
 
     .model-info {
-      padding: 11px 15px 15px;
-      border-top: 1px solid rgba(200,165,110,.18);
+      padding: 14px 16px 16px;
+      border-top: 1px solid rgba(200,165,110,.2);
+      flex: 1; display: flex; flex-direction: column; gap: 8px;
     }
-    .model-name { color: #3E2208; font-size: 13px; font-weight: 600; }
+    .model-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .model-name { color: #3E2208; font-size: 14px; font-weight: 700; }
+    .model-tool {
+      font-size: 11px; font-weight: 600;
+      color: #7A4020; background: rgba(200,132,74,.16);
+      border: 1px solid rgba(158,92,44,.32);
+      padding: 2px 8px; border-radius: 10px;
+      white-space: nowrap;
+    }
+    .model-eval {
+      font-size: 12px; color: #7A5520; line-height: 1.6;
+    }
 
-    .tip {
-      margin-top: 22px; padding: 14px 18px;
-      background: rgba(200,148,74,.07);
-      border: 1px dashed rgba(200,148,74,.4);
-      border-radius: 10px;
-      color: rgba(122,85,32,.65); font-size: 12px; line-height: 1.9;
-    }
-    .tip code {
-      background: rgba(200,148,74,.15); padding: 1px 6px;
-      border-radius: 4px; font-family: monospace; font-size: 11px; color: #7A5520;
-    }
-
-    @media (max-width: 600px) {
-      .header-card { padding: 32px 24px; }
-      .works-card  { padding: 28px 20px 36px; }
-      .models-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) {
+      .header-card { padding: 28px 20px; }
+      .works-card  { padding: 22px 16px 28px; }
+      .models-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -128,10 +134,10 @@
 <div class="page">
 
   <div class="header-card">
-    <span class="header-icon">🎨</span>
-    <h1>我的作品</h1>
+    <span class="header-icon">🧊</span>
+    <h1>3D 模型作品集</h1>
     <div class="divider"></div>
-    <p class="header-desc">这里展示了我创作的 3D 模型作品<br>点击卡片可以旋转查看每个模型 ✨</p>
+    <p class="header-desc">使用 Meshy 生成与优化的角色与体素空间 3D 模型，已完成贴图瘦身与 Draco 压缩。<br>按需点击任意卡片即可 360° 拖拽旋转预览。</p>
     <a class="back" href="index.html">
       <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
       返回小屋
@@ -141,84 +147,124 @@
   <div class="works-card">
     <div class="section-header">
       <span style="font-size:20px">🧊</span>
-      <span class="section-title">3D 模型集</span>
-      <span class="section-badge">点击加载 · 可旋转</span>
+      <span class="section-title">3D 资产展示</span>
+      <span class="section-badge">按需加载 · 支持 360° 交互</span>
     </div>
 
     <div class="models-grid">
 
-      <!-- 模型1：洛克王国角色 -->
       <div class="model-card" data-src="character1-v1.glb" data-name="洛克王国角色">
         <div class="model-placeholder">
           <div class="placeholder-icon">🐾</div>
           <div class="placeholder-text">洛克王国角色</div>
-          <div class="placeholder-hint">▶ 点击加载</div>
+          <div class="placeholder-hint">▶ 点击加载 3D（1.6 MB）</div>
         </div>
         <div class="model-info">
-          <div class="model-name">洛克王国角色</div>
+          <div class="model-head">
+            <div class="model-name">洛克王国角色</div>
+            <span class="model-tool">Meshy · 角色</span>
+          </div>
+          <div class="model-eval">Q 版体态比例圆润自然，背面视角结构补全合理，贴图色彩过渡干净无明显破面。</div>
         </div>
       </div>
 
-      <!-- 模型3：魔法师 -->
       <div class="model-card" data-src="character2-v1.glb" data-name="魔法师">
         <div class="model-placeholder">
           <div class="placeholder-icon">🧙‍♂️</div>
           <div class="placeholder-text">魔法师</div>
-          <div class="placeholder-hint">▶ 点击加载</div>
+          <div class="placeholder-hint">▶ 点击加载 3D（2.0 MB）</div>
         </div>
         <div class="model-info">
-          <div class="model-name">魔法师</div>
+          <div class="model-head">
+            <div class="model-name">魔法师</div>
+            <span class="model-tool">Meshy · 角色</span>
+          </div>
+          <div class="model-eval">帽檐、袍服褶皱与细节配饰分离清晰，旋转检视下几何轮廓稳定、材质层次分明。</div>
         </div>
       </div>
 
-      <!-- 模型4：小屋 一 -->
       <div class="model-card" data-src="room1-v1.glb" data-name="小屋 一">
         <div class="model-placeholder">
           <div class="placeholder-icon">🏠</div>
           <div class="placeholder-text">小屋 一</div>
-          <div class="placeholder-hint">▶ 点击加载</div>
+          <div class="placeholder-hint">▶ 点击加载 3D（5.9 MB）</div>
         </div>
         <div class="model-info">
-          <div class="model-name">小屋 一</div>
+          <div class="model-head">
+            <div class="model-name">小屋 一</div>
+            <span class="model-tool">Meshy · 空间</span>
+          </div>
+          <div class="model-eval">室内多物体空间排布协调，家具比例与墙体透视一致，适合微缩场景多角度巡检。</div>
         </div>
       </div>
 
-      <!-- 模型5：小屋 二 -->
       <div class="model-card" data-src="room2-v1.glb" data-name="小屋 二">
         <div class="model-placeholder">
           <div class="placeholder-icon">🏡</div>
           <div class="placeholder-text">小屋 二</div>
-          <div class="placeholder-hint">▶ 点击加载</div>
+          <div class="placeholder-hint">▶ 点击加载 3D（6.8 MB）</div>
         </div>
         <div class="model-info">
-          <div class="model-name">小屋 二</div>
+          <div class="model-head">
+            <div class="model-name">小屋 二</div>
+            <span class="model-tool">Meshy · 空间</span>
+          </div>
+          <div class="model-eval">复合陈设细节丰富，表面光影烘焙氛围统一，支持近距离缩放查看局部几何与贴图。</div>
         </div>
       </div>
 
     </div>
-
-
   </div>
 
 </div>
 
 <script>
+  let viewerScriptPromise = null;
+  function ensureModelViewer() {
+    if (customElements.get('model-viewer')) return Promise.resolve();
+    if (viewerScriptPromise) return viewerScriptPromise;
+    const urls = [
+      'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js',
+      'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'
+    ];
+    viewerScriptPromise = new Promise((resolve, reject) => {
+      let i = 0;
+      function tryNext() {
+        if (i >= urls.length) return reject(new Error('model-viewer load failed'));
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = urls[i++];
+        s.onload = resolve;
+        s.onerror = () => { s.remove(); tryNext(); };
+        document.head.appendChild(s);
+      }
+      tryNext();
+    });
+    return viewerScriptPromise;
+  }
+
   document.querySelectorAll('.model-card').forEach(card => {
     const placeholder = card.querySelector('.model-placeholder');
     if (!placeholder) return;
-    placeholder.addEventListener('click', () => {
+    placeholder.addEventListener('click', async () => {
       const src = card.dataset.src;
       if (!src) return;
-      const mv = document.createElement('model-viewer');
-      mv.setAttribute('src', src);
-      mv.setAttribute('alt', card.dataset.name || '3D模型');
-      mv.setAttribute('auto-rotate', '');
-      mv.setAttribute('camera-controls', '');
-      mv.setAttribute('shadow-intensity', '1');
-      mv.setAttribute('exposure', '1.1');
-      mv.style.cssText = 'width:100%;height:230px;background:transparent;';
-      mv.style.setProperty('--progress-bar-color', '#C8844A');
-      placeholder.replaceWith(mv);
+      const hint = placeholder.querySelector('.placeholder-hint');
+      if (hint) hint.textContent = '正在加载 3D 引擎…';
+      try {
+        await ensureModelViewer();
+        const mv = document.createElement('model-viewer');
+        mv.setAttribute('src', src);
+        mv.setAttribute('alt', card.dataset.name || '3D模型');
+        mv.setAttribute('auto-rotate', '');
+        mv.setAttribute('camera-controls', '');
+        mv.setAttribute('touch-action', 'pan-y');
+        mv.setAttribute('shadow-intensity', '1');
+        mv.setAttribute('exposure', '1.1');
+        placeholder.replaceWith(mv);
+      } catch (e) {
+        if (hint) hint.textContent = '加载失败，请点击重试';
+      }
     });
   });
 </script>
